@@ -92,11 +92,13 @@ const renderFooter = () => `<footer class="site-footer"><div class="container"><
     <li><a href="/simpler-recycling-2027/">Simpler Recycling (&lt;10 FTE) Guide</a></li>
     <li><a href="/payrolling-benefits-2027/">Mandatory BIK Payrolling Guide</a></li>
     <li><a href="/hr-consultants/">HR White-Label Pack (£${config.tier2LaunchPriceGbp})</a></li>
+    <li><a href="/partners/">Partners &amp; Sponsorships</a></li>
     <li><a href="/embed/">Free Embeddable Widget</a></li>
   </ul></div>
   <div><h4>Popular Roles</h4><ul>${roles.slice(0, 6).map((r) => `<li><a href="/roles/${r.slug}/">${esc(r.name)}</a></li>`).join("")}</ul></div>
 </div><div class="footer-legal"><p style="margin:0;">Informational estimates based on confirmed UK April 2027 statutory minimum wage rates &amp; HMRC guidance. Zero cookies; 100% browser-side calculations. Some links may be partner links. &copy; ${new Date().getFullYear()} ${esc(config.brand)}.</p></div></div></footer>`;
 
+const cfAnalytics = config.cloudflareAnalyticsToken ? `\n  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(config.cloudflareAnalyticsToken)}"}'></script>` : "";
 const layout = ({ title, description, canonicalPath, ldBlocks = [], body, isHome = false }) => `<!DOCTYPE html>
 <html lang="en-GB"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -105,7 +107,7 @@ const layout = ({ title, description, canonicalPath, ldBlocks = [], body, isHome
   <meta property="og:type" content="${isHome ? "website" : "article"}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
   <meta name="google-site-verification" content="${esc(config.gscVerification)}">
   <link rel="stylesheet" href="/assets/styles.css">
-  ${ldBlocks.map(jsonLd).join("\n  ")}
+  ${ldBlocks.map(jsonLd).join("\n  ")}${cfAnalytics}
 </head><body>${renderHeader()}<main>${body}</main>${renderFooter()}<script type="module" src="/assets/app.js"></script></body></html>`;
 
 const calcCard = ({ ageBand = "21+", hours = 37.5, count = 5, heading = "True Cost of Staff Calculator (1 April 2027)" } = {}) => `<div class="card" data-payroll-calc id="calculator">
@@ -234,6 +236,19 @@ registerPage("/embed/", layout({
 
 writeOut("embed/widget/index.html", `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UK NLW 2027 Mini Checker</title><meta name="description" content="Embeddable April 2027 NLW true cost widget."><link rel="stylesheet" href="/assets/styles.css"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "NLW 2027 Mini Widget" })}</script></head><body style="background:#fff;padding:12px;"><div class="card" data-payroll-calc style="box-shadow:none;padding:14px;"><h2 style="margin:0 0 8px;font-size:1rem;">April 2027 Staff Cost Checker (£13.21)</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="field" style="margin:0;"><label for="wHrs">Hrs/Wk</label><input id="wHrs" type="number" data-field="hoursPerWeek" value="37.5" style="width:100%;padding:6px;border:1px solid var(--border-strong);border-radius:6px;"></div><div class="field" style="margin:0;"><label for="wCnt">Staff</label><input id="wCnt" type="number" data-field="headcount" value="5" style="width:100%;padding:6px;border:1px solid var(--border-strong);border-radius:6px;"></div></div><div data-out="banner" class="mtd-banner tone-warning" style="margin:10px 0;"></div><div style="text-align:right;font-size:0.8rem;"><a href="${esc(siteUrl)}/" target="_blank" rel="noopener">Full Calculator &rarr;</a></div></div><script type="module" src="/assets/app.js"></script></body></html>`);
 sitemapEntries.push({ loc: `${siteUrl}/embed/widget/`, lastmod: config.lastUpdated, changefreq: "monthly", priority: "0.4" });
+
+registerPage("/partners/", layout({
+  title: `Partners, Direct Sponsorships & 40% Affiliates | ${config.brand}`,
+  description: "Partner with PayShift UK: sponsor UK April 2027 NLW, Employer NI & payroll calculator pages, license our HR white-label pack, or earn 40% Payhip commissions.",
+  canonicalPath: "/partners/",
+  ldBlocks: [{ "@context": "https://schema.org", "@type": "WebPage", name: "PayShift UK Partners & Sponsorships", url: `${siteUrl}/partners/` }],
+  body: `<section class="hero hero-compact"><div class="container"><div class="eyebrow">Direct B2B Sponsorships &bull; White-Label &bull; 40% Affiliate</div><h1>Partner With ${esc(config.brand)}</h1><p class="lead">Reach UK small employers, HR advisors &amp; bookkeepers budgeting for April 2027 NLW (£13.21), Simpler Recycling &amp; BIK payrolling.</p></div></section>
+  <section class="section"><div class="container"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+    <div class="card"><h3>Direct B2B Sponsorships</h3><p>Feature your payroll, HR software, or pension platform across all ${roles.length} UK employer role calculators.</p><p style="font-weight:700;color:var(--navy);">From £499/mo &bull; Direct invoice</p>${config.contactEmail ? `<a class="btn btn-primary btn-sm" href="mailto:${esc(config.contactEmail)}?subject=PayShift%20UK%20Sponsorship">Enquire Now &rarr;</a>` : `<a class="btn btn-secondary btn-sm" href="/toolkit/">View Live Packs &rarr;</a>`}</div>
+    <div class="card"><h3>HR &amp; Bookkeeper White-Label</h3><p>Distribute unbranded April 2027 wage budgeters &amp; recycling checklists to unlimited SME clients.</p><p style="font-weight:700;color:var(--navy);">£${config.tier2LaunchPriceGbp} one-off &bull; Unlimited clients</p><a class="btn btn-secondary btn-sm" href="/hr-consultants/">View Agency Pack &rarr;</a></div>
+    <div class="card"><h3>40% Payhip Affiliate Program</h3><p>Promote PayShift UK compliance packs (£${config.tier1LaunchPriceGbp}–£${config.tier2LaunchPriceGbp}) to your HR/SME audience and earn 40% per sale.</p><p style="font-weight:700;color:var(--navy);">£0 to join &bull; Monthly payouts</p><a class="btn btn-primary btn-sm" href="${esc(config.payhipAffiliateUrl || config.payhipStoreUrl)}" target="_blank" rel="noopener">Open Payhip Store &rarr;</a></div>
+  </div></div></section>`,
+}), { priority: "0.6" });
 
 // sitemap, robots, _headers, IndexNow
 writeOut("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.map((e) => `  <url><loc>${esc(e.loc)}</loc><lastmod>${e.lastmod}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`).join("\n")}\n</urlset>\n`);
