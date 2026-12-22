@@ -1,0 +1,80 @@
+{
+  "brand": "PayShift UK",
+  "tagline": "April 2027 National Living Wage (£13.21), Employer NI, Pension & Small Employer Compliance Hub",
+  "siteUrl": "https://payshift-uk.pages.dev",
+  "basePath": "",
+  "lastUpdated": "2026-12-22",
+  "gscVerification": "Rkcu8-ftXbz6ZFnPO-fk5aO3X4vjRaRTdZWjolnuIgQ",
+  "indexNowKey": "d1a4c7e82b5049f6a3c1d8e9f2b4a601",
+  "payhipStoreUrl": "https://payhip.com/QuarterKitUK",
+  "tier1Name": "PayShift UK 2027 Small Employer Compliance Pack",
+  "tier1PriceGbp": 59,
+  "tier1LaunchPriceGbp": 39,
+  "tier1CheckoutUrl": "https://payhip.com/QuarterKitUK",
+  "tier2Name": "PayShift UK HR & Bookkeeper White-Label Pack",
+  "tier2PriceGbp": 279,
+  "tier2LaunchPriceGbp": 199,
+  "tier2CheckoutUrl": "https://payhip.com/QuarterKitUK",
+  "affiliates": [
+    {
+      "id": "employment-hero",
+      "name": "Employment Hero UK",
+      "badge": "Best all-in-one HR + Payroll",
+      "priceNote": "Per-employee monthly plans (free demo)",
+      "bestFor": "UK SMEs automating April 2027 NLW updates, day-one bereavement leave policies & PAYE payroll.",
+      "highlights": ["Automated UK minimum wage & BIK updates", "Contract & policy template library", "Built-in shift rostering & holiday pay"],
+      "url": "https://employmenthero.com/uk/",
+      "affiliateNote": "Swap with PartnerStack / Impact URL (typical CPA £60–£150+)"
+    },
+    {
+      "id": "brighthr",
+      "name": "BrightHR",
+      "badge": "24/7 UK employment law advice",
+      "priceNote": "Tailored monthly SME subscription",
+      "bestFor": "Micro-employers navigating the Employment Rights Act 2027, rotas, and statutory leave records.",
+      "highlights": ["24/7 UK HR advisory helpline", "Digital holiday & absence tracker", "Health, safety & compliance logs"],
+      "url": "https://www.brighthr.com/",
+      "affiliateNote": "Swap with Awin / Direct Partner URL (typical £50–£120 CPA)"
+    },
+    {
+      "id": "sage-payroll",
+      "name": "Sage Payroll UK",
+      "badge": "Trusted UK payroll",
+      "priceNote": "From ~£10/mo (frequent intro offers)",
+      "bestFor": "Small businesses migrating benefits-in-kind (BIK) onto mandatory 6 April 2027 payrolling.",
+      "highlights": ["HMRC-recognised RTI & BIK payrolling", "Direct HMRC & pension submissions", "Scales cleanly from 1–100+ staff"],
+      "url": "https://www.sage.com/en-gb/sage-business-cloud/payroll/",
+      "affiliateNote": "Swap with Sage UK financeAds URL (typical £50+ CPA)"
+    },
+    {
+      "id": "quickbooks-payroll",
+      "name": "QuickBooks Payroll UK",
+      "badge": "Best with QuickBooks accounts",
+      "priceNote": "Add-on from ~£5/mo + per employee",
+      "bestFor": "Trades, cafes & retail shops wanting automated payslips, pensions & bank reconciliation.",
+      "highlights": ["Automatic NLW age-band checks", "Pension auto-enrolment sync", "Seamless UK tax code updates"],
+      "url": "https://quickbooks.intuit.com/uk/payroll/",
+      "affiliateNote": "Swap with QuickBooks CJ / FlexOffers URL (typical £45–£75 CPA)"
+    },
+    {
+      "id": "penfold-workplace",
+      "name": "Penfold Workplace Pension",
+      "badge": "Simple SME auto-enrolment",
+      "priceNote": "£0 employer setup fee",
+      "bestFor": "Small UK employers managing qualifying earnings pension costs cleanly without admin headaches.",
+      "highlights": ["Direct sync with Sage, Xero & QuickBooks", "Fast digital employee onboarding", "No hidden employer fees"],
+      "url": "https://getpenfold.com/workplace-pensions",
+      "affiliateNote": "Swap with Penfold Partner URL (typical CPA £60–£120)"
+    },
+    {
+      "id": "deel-uk",
+      "name": "Deel",
+      "badge": "Remote & contractor teams",
+      "priceNote": "Transparent per-contractor/EOR pricing",
+      "bestFor": "Growing UK firms hiring contractors or remote staff globally without IR35/payroll errors.",
+      "highlights": ["Compliant contractor agreements", "Automated multi-currency payouts", "Global EOR & payroll coverage"],
+      "url": "https://www.deel.com/",
+      "affiliateNote": "Swap with Deel PartnerStack URL (typical CPA $150–$500+)"
+    }
+  ]
+}
