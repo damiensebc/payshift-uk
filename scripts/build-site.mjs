@@ -63,6 +63,31 @@ const registerPage = (route, html, { priority = "0.75", changefreq = "monthly" }
 
 const jsonLd = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 
+const amazonUrl = (item) => {
+  const tag = (config.amazonAssociateTag || "").trim();
+  if (!tag) return item.url;
+  const sep = item.url.includes("?") ? "&" : "?";
+  return `${item.url}${sep}tag=${encodeURIComponent(tag)}`;
+};
+
+const renderAmazonProducts = () => {
+  const items = Array.isArray(config.amazonProducts) ? config.amazonProducts : [];
+  if (items.length === 0) return "";
+  return `<div style="margin-top:32px;">
+  <h2 style="margin:0 0 8px;">UK Workplace Compliance Essentials (Amazon UK)</h2>
+  <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 16px;">Mandatory posters, first-aid kits, GDPR accident books, and shift tracking hardware for small UK employers. As an Amazon Associate I earn from qualifying purchases.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;">
+${items.map((p) => `<div class="card" style="display:flex;flex-direction:column;">
+  <div class="mtd-pill" style="align-self:flex-start;margin-bottom:8px;">${esc(p.badge)}</div>
+  <h3 style="margin:0 0 6px;">${esc(p.title)}</h3>
+  <p style="font-size:0.92rem;margin:0 0 10px;">${esc(p.bestFor)}</p>
+  <ul style="font-size:0.87rem;padding-left:18px;margin:0 0 14px;">${(p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+  <a class="btn btn-secondary btn-sm" style="margin-top:auto;" href="${esc(amazonUrl(p))}" target="_blank" rel="noopener noreferrer sponsored">${esc(p.ctaLabel || "Browse on Amazon UK")} &rarr;</a>
+</div>`).join("\n")}
+  </div>
+</div>`;
+};
+
 const renderAffiliates = () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;">
 ${config.affiliates.map((a) => `<div class="card" style="display:flex;flex-direction:column;">
   <div class="mtd-pill" style="align-self:flex-start;margin-bottom:8px;">${esc(a.badge)}</div>
@@ -166,7 +191,7 @@ registerPage("/", layout({
       ${roles.map((r) => `<a class="card" data-dir-card data-search="${esc(r.name + " " + r.sector)}" href="/roles/${r.slug}/" style="padding:16px;display:block;"><div class="mtd-pill" style="margin-bottom:6px;">${esc(r.sector)}</div><div style="font-weight:700;color:var(--navy);">${esc(r.name)}</div><div style="font-size:0.82rem;color:var(--ink-soft);">Band: ${esc(r.ageBand)} &bull; ${r.avgHours} hrs/wk</div></a>`).join("\n      ")}
     </div>
   </div></section>
-  <section class="section" style="background:var(--surface-alt);"><div class="container"><h2>Recommended UK Payroll &amp; HR Software</h2>${renderAffiliates()}</div></section>`,
+  <section class="section" style="background:var(--surface-alt);"><div class="container"><h2>Recommended UK Payroll &amp; HR Software</h2>${renderAffiliates()}${renderAmazonProducts()}</div></section>`,
 }), { priority: "1.0", changefreq: "weekly" });
 
 // 45 Role Pages
@@ -222,7 +247,7 @@ registerPage("/toolkit/", layout({
   <section class="section"><div class="container"><div class="two-col">
     <div class="card"><div class="mtd-pill">Tier 1 &bull; Small Employers</div><h2>£${config.tier1LaunchPriceGbp} <span style="font-size:0.9rem;color:var(--ink-soft);text-decoration:line-through;">£${config.tier1PriceGbp}</span></h2><h3>${esc(config.tier1Name)}</h3><ul><li>April 2027 NLW &amp; Employer NI Budgeter (.xlsx)</li><li>Simpler Recycling &lt;10 FTE Audit Log (.xlsx)</li><li>BIK &amp; Employment Rights Checklist (HTML/PDF)</li><li>UK Employer 2027 Deadlines (.ics)</li></ul><a class="btn btn-primary" href="${esc(config.tier1CheckoutUrl)}" target="_blank" rel="noopener">Get Tier 1 Pack &rarr;</a></div>
     <div class="card" style="border:2px solid var(--emerald);"><div class="mtd-pill">Tier 2 &bull; HR / Bookkeepers</div><h2>£${config.tier2LaunchPriceGbp} <span style="font-size:0.9rem;color:var(--ink-soft);text-decoration:line-through;">£${config.tier2PriceGbp}</span></h2><h3>${esc(config.tier2Name)}</h3><ul><li>Unlimited-client white-label licence</li><li>All unbranded Excel workbooks</li><li>5 client alert email templates</li></ul><a class="btn btn-primary" href="${esc(config.tier2CheckoutUrl)}" target="_blank" rel="noopener">Get Agency Licence &rarr;</a></div>
-  </div></div></section>`,
+  </div>${renderAmazonProducts()}</div></section>`,
 }), { priority: "0.95", changefreq: "weekly" });
 
 registerPage("/embed/", layout({

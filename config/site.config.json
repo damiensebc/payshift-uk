@@ -18,6 +18,48 @@
   "tier2PriceGbp": 279,
   "tier2LaunchPriceGbp": 199,
   "tier2CheckoutUrl": "https://payhip.com/b/4RBih",
+  "amazonAssociateTag": "quarterkituk-21",
+  "amazonProducts": [
+    {
+      "id": "hse-law-poster",
+      "title": "Official HSE Health & Safety Law Poster (A3)",
+      "badge": "Mandatory UK Workplace",
+      "bestFor": "UK employers with premises must display the current Health & Safety Law poster (or give every employee the equivalent leaflet).",
+      "highlights": [
+        "Laminated A3 wall-ready format",
+        "Latest HSE approved edition for UK employers",
+        "Low-cost check-box before any inspection"
+      ],
+      "url": "https://www.amazon.co.uk/s?k=hse+health+and+safety+law+poster+a3+uk",
+      "ctaLabel": "Browse HSE posters on Amazon UK"
+    },
+    {
+      "id": "bs-8599-first-aid-accident",
+      "title": "BS 8599-1 First Aid Kit & GDPR Accident Book",
+      "badge": "Workplace Safety",
+      "bestFor": "Compliant British Standard first-aid boxes paired with tear-out GDPR-compliant accident report sheets for shops, cafes, and offices.",
+      "highlights": [
+        "Small, medium & large headcount kit sizes",
+        "GDPR-safe removable accident log sheets",
+        "Easy refill packs to stay inspection-ready"
+      ],
+      "url": "https://www.amazon.co.uk/s?k=bs+8599-1+workplace+first+aid+kit+accident+book",
+      "ctaLabel": "Browse safety kits on Amazon UK"
+    },
+    {
+      "id": "time-clock-rota",
+      "title": "Employee Time Clock & Attendance Machines",
+      "badge": "Shift & NLW Tracking",
+      "bestFor": "Track exact hourly staff clock-ins for hospitality, retail, and care teams to prove full National Living Wage (£13.21) compliance.",
+      "highlights": [
+        "PIN, RFID fob & USB CSV export options",
+        "No ongoing per-employee SaaS subscription",
+        "Supports accurate overtime & holiday pay records"
+      ],
+      "url": "https://www.amazon.co.uk/s?k=employee+time+clock+attendance+machine+uk",
+      "ctaLabel": "Browse time clocks on Amazon UK"
+    }
+  ],
   "affiliates": [
     {
       "id": "caroola-accountancy-payshift",
