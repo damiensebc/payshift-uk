@@ -22,6 +22,32 @@ const copyFile = (s, d) => { const f = path.join(DIST, d); ensureDir(path.dirnam
 if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true, force: true });
 ensureDir(DIST);
 copyFile("src/assets/styles.css", "assets/styles.css");
+copyFile("src/assets/og-product.png", "assets/og-product.png");
+
+const buildDigitalOffer = ({ name, price, url, sku, currency = "GBP", country = "GB" }) => ({
+  "@type": "Offer",
+  name,
+  sku,
+  price: String(price),
+  priceCurrency: currency,
+  availability: "https://schema.org/InStock",
+  url,
+  shippingDetails: {
+    "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: "0", currency },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: country },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+      transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+    },
+  },
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: country,
+    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  },
+});
 copyFile("src/assets/app.js", "assets/app.js");
 copyFile("src/lib/payrollEngine.mjs", "assets/payrollEngine.mjs");
 
@@ -246,7 +272,22 @@ registerPage("/hr-consultants/", layout({
   title: `White-Label Spring 2027 Employer Pack for HR Consultants & Bookkeepers | ${config.brand}`,
   description: "Unlimited-client white-label Excel wage modellers, Simpler Recycling audit sheets & 5 client email templates for UK HR advisors and payroll bureaus.",
   canonicalPath: "/hr-consultants/",
-  ldBlocks: [{ "@context": "https://schema.org", "@type": "Product", name: config.tier2Name, offers: { "@type": "Offer", price: String(config.tier2LaunchPriceGbp), priceCurrency: "GBP" } }],
+  ldBlocks: [{
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: config.tier2Name,
+    description: "Unlimited-client white-label Excel wage modellers, Simpler Recycling audit sheets & 5 client email templates for UK HR advisors and payroll bureaus.",
+    image: [`${siteUrl}/assets/og-product.png`],
+    sku: "PAYSHIFT-HR-PACK",
+    brand: { "@type": "Brand", name: config.brand },
+    offers: buildDigitalOffer({
+      name: config.tier2Name,
+      price: config.tier2LaunchPriceGbp,
+      url: config.tier2CheckoutUrl || config.payhipStoreUrl,
+      sku: "PAYSHIFT-HR-PACK",
+      country: "GB",
+    }),
+  }],
   body: `<section class="hero hero-compact"><div class="container"><div class="eyebrow">B2B Unlimited-Client Licence</div><h1>White-Label 2027 Employer Pack for HR &amp; Payroll Advisors</h1><p class="lead">Onboard every SME client smoothly through NLW £13.21, Simpler Recycling &amp; BIK payrolling with unbranded spreadsheets and ready-to-send emails.</p><a class="btn btn-primary" href="${esc(config.tier2CheckoutUrl)}" target="_blank" rel="noopener">Get White-Label Licence — £${config.tier2LaunchPriceGbp}</a></div></section>`,
 }), { priority: "0.9" });
 
