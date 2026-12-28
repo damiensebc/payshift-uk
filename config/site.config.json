@@ -20,6 +20,26 @@
   "tier2CheckoutUrl": "https://payhip.com/b/4RBih",
   "affiliates": [
     {
+      "id": "caroola-accountancy-payshift",
+      "name": "Caroola Accountancy",
+      "badge": "Dedicated UK accountant",
+      "priceNote": "Fixed monthly UK accountancy packages",
+      "bestFor": "Small UK employers wanting dedicated payroll, PAYE, Corporation Tax, and 2027 compliance support.",
+      "highlights": ["Dedicated UK accountancy team", "PAYE, VAT & year-end filing support", "Clear monthly SME pricing"],
+      "url": "https://caroolaaccountancy.sjv.io/5k6233",
+      "affiliateNote": "LIVE Impact tracking link (£200 CPA per sale subscription)"
+    },
+    {
+      "id": "oaknorth-payshift",
+      "name": "OakNorth",
+      "badge": "UK business savings",
+      "priceNote": "UK-regulated business & personal savings",
+      "bestFor": "UK small employers setting aside monthly PAYE, Employer NI, and April 2027 payroll reserves.",
+      "highlights": ["Ringfence PAYE & tax reserves", "Competitive UK savings rates", "Fast online funding"],
+      "url": "https://oaknorth.sjv.io/GbeP59",
+      "affiliateNote": "LIVE Impact tracking link (£25 CPA per funded account)"
+    },
+    {
       "id": "employment-hero",
       "name": "Employment Hero UK",
       "badge": "Best all-in-one HR + Payroll",
