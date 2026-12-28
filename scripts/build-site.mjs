@@ -121,9 +121,10 @@ const renderFooter = () => `<footer class="site-footer"><div class="container"><
     <li><a href="/embed/">Free Embeddable Widget</a></li>
   </ul></div>
   <div><h4>Popular Roles</h4><ul>${roles.slice(0, 6).map((r) => `<li><a href="/roles/${r.slug}/">${esc(r.name)}</a></li>`).join("")}</ul></div>
-</div><div class="footer-legal"><p style="margin:0;">Informational estimates based on confirmed UK April 2027 statutory minimum wage rates &amp; HMRC guidance. Zero cookies; 100% browser-side calculations. Some links may be partner links. &copy; ${new Date().getFullYear()} ${esc(config.brand)}.</p></div></div></footer>`;
+</div><div style="border-top:1px solid rgba(255,255,255,0.12);margin-top:20px;padding-top:14px;font-size:0.84rem;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;"><strong style="color:#e2e8f0;">Related free tools:</strong><a href="https://quarterkituk.co.uk/" target="_blank" rel="noopener">QuarterKit UK</a><a href="https://invoicemint-90u.pages.dev/" target="_blank" rel="noopener">InvoiceMint</a><a href="https://damiensebc.github.io/landlordready-uk/" target="_blank" rel="noopener">LandlordReady UK</a><a href="https://damiensebc.github.io/stackaudit-hq/" target="_blank" rel="noopener">StackAudit HQ</a></div><div class="footer-legal"><p style="margin:0;">Informational estimates based on confirmed UK April 2027 statutory minimum wage rates &amp; HMRC guidance. Zero cookies; 100% browser-side calculations. Some links may be partner links. &copy; ${new Date().getFullYear()} ${esc(config.brand)}.</p></div></div></footer>`;
 
 const cfAnalytics = config.cloudflareAnalyticsToken ? `\n  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(config.cloudflareAnalyticsToken)}"}'></script>` : "";
+const skimlinksScript = config.skimlinksPublisherId ? `\n  <script defer src="https://s.skimresources.com/js/${esc(config.skimlinksPublisherId)}.skimlinks.js"></script>` : "";
 const layout = ({ title, description, canonicalPath, ldBlocks = [], body, isHome = false }) => `<!DOCTYPE html>
 <html lang="en-GB"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -133,7 +134,7 @@ const layout = ({ title, description, canonicalPath, ldBlocks = [], body, isHome
   <meta name="google-site-verification" content="${esc(config.gscVerification)}">
   <link rel="stylesheet" href="/assets/styles.css">
   ${ldBlocks.map(jsonLd).join("\n  ")}${cfAnalytics}
-</head><body>${renderHeader()}<main>${body}</main>${renderFooter()}<script type="module" src="/assets/app.js"></script></body></html>`;
+</head><body>${renderHeader()}<main>${body}</main>${renderFooter()}<script type="module" src="/assets/app.js"></script>${skimlinksScript}</body></html>`;
 
 const calcCard = ({ ageBand = "21+", hours = 37.5, count = 5, heading = "True Cost of Staff Calculator (1 April 2027)" } = {}) => `<div class="card" data-payroll-calc id="calculator">
   <h2 style="margin-top:0;">${esc(heading)}</h2>
@@ -191,6 +192,17 @@ registerPage("/", layout({
       ${roles.map((r) => `<a class="card" data-dir-card data-search="${esc(r.name + " " + r.sector)}" href="/roles/${r.slug}/" style="padding:16px;display:block;"><div class="mtd-pill" style="margin-bottom:6px;">${esc(r.sector)}</div><div style="font-weight:700;color:var(--navy);">${esc(r.name)}</div><div style="font-size:0.82rem;color:var(--ink-soft);">Band: ${esc(r.ageBand)} &bull; ${r.avgHours} hrs/wk</div></a>`).join("\n      ")}
     </div>
   </div></section>
+  <section class="section" style="padding-top:0;"><div class="container"><div class="card" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;">
+    <h2 style="color:#fff;margin-top:0;">Free April 2027 NLW £13.21 &amp; Simpler Recycling Employer Checklist</h2>
+    <p style="color:#cbd5e1;margin:0 0 14px;">Get the 31 Mar 2027 recycling, 1 Apr NLW £13.21 &amp; 6 Apr BIK payrolling action list free — zero spam.</p>
+    <form data-lead-form data-action="${esc(config.leadFormAction || "")}" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+      <input type="email" name="email" required placeholder="you@company.co.uk" aria-label="Email address" style="flex:1;min-width:220px;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid #475569;">
+      <input type="hidden" name="segment" value="UK Small Employer">
+      <input type="hidden" name="goal" value="Free April 2027 NLW £13.21 & Simpler Recycling Employer Checklist">
+      <button type="submit" class="btn btn-primary">Send Free Checklist</button>
+    </form>
+    <div data-lead-out aria-live="polite" style="display:none;margin-top:10px;font-size:0.9rem;"></div>
+  </div></div></section>
   <section class="section" style="background:var(--surface-alt);"><div class="container"><h2>Recommended UK Payroll &amp; HR Software</h2>${renderAffiliates()}${renderAmazonProducts()}</div></section>`,
 }), { priority: "1.0", changefreq: "weekly" });
 
