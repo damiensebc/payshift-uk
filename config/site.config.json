@@ -3,13 +3,13 @@
   "tagline": "April 2027 National Living Wage (£13.21), Employer NI, Pension & Small Employer Compliance Hub",
   "siteUrl": "https://payshift-uk.pages.dev",
   "basePath": "",
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2027-01-01",
   "gscVerification": "xQJPJGWTvbEyIzYe28G0F7VBL4RDV-D8AfBz-PX3PGU",
   "indexNowKey": "d1a4c7e82b5049f6a3c1d8e9f2b4a601",
   "cloudflareAnalyticsToken": "19419a71fd584f1fa0b03faec5d716f8",
   "leadFormAction": "https://regcalc-compliance-api.damiensebc.workers.dev/v1/leads",
   "skimlinksPublisherId": "",
-  "contactEmail": "damiensebc@gmail.com",
+  "contactEmail": "hello@quarterkituk.co.uk",
   "payhipAffiliateUrl": "https://payhip.com/auth/register/af6b29cac9a47df",
   "payhipStoreUrl": "https://payhip.com/QuarterKitUK",
   "tier1Name": "PayShift UK 2027 Small Employer Compliance Pack",
@@ -82,6 +82,36 @@
       "highlights": ["Ringfence PAYE & tax reserves", "Competitive UK savings rates", "Fast online funding"],
       "url": "https://oaknorth.sjv.io/GbeP59",
       "affiliateNote": "LIVE Impact tracking link (£25 CPA per funded account)"
+    },
+    {
+      "id": "1st-formations-payshift",
+      "name": "1st Formations",
+      "badge": "Ltd + employer setup",
+      "priceNote": "Packages from £52.99 (incl. Companies House)",
+      "bestFor": "Growing sole traders incorporating a UK Limited Company before hiring their first employee.",
+      "highlights": ["Fast online UK Ltd incorporation", "Optional London registered office privacy", "Accounting & payroll bundle options"],
+      "url": "https://1st-formations-limited.sjv.io/c/8502734/863390/12045",
+      "affiliateNote": "LIVE Impact tracking link (1st Formations, program 12045, up to 15% + £98-£258 accounting plan)"
+    },
+    {
+      "id": "your-company-formations-payshift",
+      "name": "Your Company Formations",
+      "badge": "UK Ltd incorporation",
+      "priceNote": "UK Ltd formation packages",
+      "bestFor": "Small businesses setting up a limited company structure with privacy office address before adding PAYE staff.",
+      "highlights": ["Fast online UK Ltd incorporation", "Optional privacy registered office address", "Digital share certificates & statutory docs"],
+      "url": "https://www.awin1.com/cread.php?awinmid=27700&awinaffid=3201553",
+      "affiliateNote": "LIVE Awin tracking link (Your Company Formations, mid=27700, 14% commission)"
+    },
+    {
+      "id": "registered-office-uk-payshift",
+      "name": "Registered Office (UK) Ltd",
+      "badge": "Privacy address",
+      "priceNote": "Annual UK registered office packages",
+      "bestFor": "Small employers keeping home addresses off public Companies House records while operating locally.",
+      "highlights": ["Prestige UK registered office address", "Director service address privacy", "Digital scan & mail forwarding options"],
+      "url": "https://www.awin1.com/cread.php?awinmid=36030&awinaffid=3201553",
+      "affiliateNote": "LIVE Awin tracking link (Registered Office UK Ltd, mid=36030, 10% commission)"
     },
     {
       "id": "employment-hero",

@@ -9,6 +9,38 @@ function initCalc(root) {
   const set = (k, v) => { const el = root.querySelector(`[data-out="${k}"]`); if (el) el.textContent = v; };
   const ageEl = f("ageBand"), hrsEl = f("hoursPerWeek"), cntEl = f("headcount"), curEl = f("currentRate"), holEl = f("holiday"), penEl = f("pension"), eaEl = f("ea");
 
+  // Pre-fill calculator from video/campaign query parameters
+  const params = new URLSearchParams(window.location.search);
+  const validBands = ["21+", "18-20", "16-17", "apprentice"];
+  const qBand = (params.get("band") || "").trim();
+  if (ageEl && validBands.includes(qBand)) ageEl.value = qBand;
+  const qHours = Number(params.get("hours"));
+  if (hrsEl && Number.isFinite(qHours) && qHours >= 1 && qHours <= 60) hrsEl.value = String(qHours);
+  const qStaff = Number(params.get("staff") || params.get("count"));
+  if (cntEl && Number.isFinite(qStaff) && qStaff >= 1 && qStaff <= 500) cntEl.value = String(qStaff);
+  const qRate = Number(params.get("rate"));
+  if (curEl && Number.isFinite(qRate) && qRate > 0) curEl.value = String(qRate);
+  const qHol = (params.get("holiday") || "").toLowerCase();
+  if (holEl && (qHol === "1" || qHol === "true")) holEl.checked = true;
+  if (holEl && (qHol === "0" || qHol === "false")) holEl.checked = false;
+  const qPen = (params.get("pension") || "").toLowerCase();
+  if (penEl && (qPen === "0" || qPen === "false")) penEl.checked = false;
+  if (penEl && (qPen === "1" || qPen === "true")) penEl.checked = true;
+  const qEa = (params.get("ea") || "").toLowerCase();
+  if (eaEl && (qEa === "1" || qEa === "true")) eaEl.checked = true;
+  if (eaEl && (qEa === "0" || qEa === "false")) eaEl.checked = false;
+
+  const srcTag = (params.get("src") || params.get("utm_source") || "").toLowerCase();
+  const videoBanner = root.querySelector("[data-video-banner]");
+  if (videoBanner && /(^|[^a-z])(yt|youtube|tiktok|shorts)([^a-z]|$)/.test(srcTag)) {
+    videoBanner.hidden = false;
+    const textEl = videoBanner.querySelector("[data-video-banner-text]");
+    if (textEl) {
+      const label = srcTag.includes("tiktok") ? "TikTok" : "YouTube";
+      textEl.innerHTML = `<strong>Welcome from ${label}!</strong> Your April 2027 staff cost scenario is pre-loaded below — adjust your team numbers or grab the spreadsheet pack.`;
+    }
+  }
+
   const render = () => {
     const r = compareWageShift2026Vs2027({
       ageBand: ageEl?.value || "21+",

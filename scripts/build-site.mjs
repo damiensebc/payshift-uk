@@ -162,8 +162,24 @@ const layout = ({ title, description, canonicalPath, ldBlocks = [], body, isHome
   ${ldBlocks.map(jsonLd).join("\n  ")}${cfAnalytics}
 </head><body>${renderHeader()}<main>${body}</main>${renderFooter()}<script type="module" src="/assets/app.js"></script>${skimlinksScript}</body></html>`;
 
+const renderLeadCard = (goal = "Free April 2027 NLW £13.21 & Simpler Recycling Employer Checklist", idAttr = "") => `<div class="card"${idAttr ? ` id="${esc(idAttr)}"` : ""} style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;margin-top:24px;">
+    <h2 style="color:#fff;margin-top:0;">${esc(goal)}</h2>
+    <p style="color:#cbd5e1;margin:0 0 14px;">Get the 31 Mar 2027 recycling, 1 Apr NLW £13.21 &amp; 6 Apr BIK payrolling action list free — zero spam.</p>
+    <form data-lead-form data-action="${esc(config.leadFormAction || "")}" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+      <input type="email" name="email" required placeholder="you@company.co.uk" aria-label="Email address" style="flex:1;min-width:220px;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid #475569;">
+      <input type="hidden" name="segment" value="UK Small Employer">
+      <input type="hidden" name="goal" value="${esc(goal)}">
+      <button type="submit" class="btn btn-primary">Send Free Checklist</button>
+    </form>
+    <div data-lead-out aria-live="polite" style="display:none;margin-top:10px;font-size:0.9rem;"></div>
+  </div>`;
+
 const calcCard = ({ ageBand = "21+", hours = 37.5, count = 5, heading = "True Cost of Staff Calculator (1 April 2027)" } = {}) => `<div class="card" data-payroll-calc id="calculator">
   <h2 style="margin-top:0;">${esc(heading)}</h2>
+  <div data-video-banner hidden style="margin:0 0 14px;padding:12px 14px;border-radius:var(--radius-sm);background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-size:0.9rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+    <span data-video-banner-text><strong>Welcome from our video!</strong> Your April 2027 staff cost scenario is pre-loaded below.</span>
+    <a class="btn btn-primary btn-sm" href="/toolkit/">Get April 2027 Employer Pack (£${config.tier1LaunchPriceGbp}) &rarr;</a>
+  </div>
   <div class="btn-row" style="margin-bottom:14px;">
     <button type="button" class="btn btn-secondary btn-sm" data-preset='{"ageBand":"21+","hours":32,"count":4,"ea":true}'>Small Cafe (4 Staff)</button>
     <button type="button" class="btn btn-secondary btn-sm" data-preset='{"ageBand":"21+","hours":37.5,"count":8,"ea":true}'>Care / Retail (8 Staff)</button>
@@ -194,13 +210,20 @@ const calcCard = ({ ageBand = "21+", hours = 37.5, count = 5, heading = "True Co
     <div class="kpi-box"><div class="kpi-label">Total Team (2027/28)</div><div class="kpi-value" data-out="team27">£0</div><div style="font-size:0.78rem;color:var(--ink-soft);">Was: <span data-out="team26">£0</span></div></div>
     <div class="kpi-box highlight"><div class="kpi-label">Extra Annual Payroll</div><div class="kpi-value" data-out="teamInc">£0</div><div style="font-size:0.78rem;color:var(--ink-soft);">+<span data-out="moInc">£0</span>/mo</div></div>
   </div>
+  <div style="margin-top:16px;padding:14px 16px;border-radius:var(--radius-sm);background:var(--surface-alt);border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+    <div style="font-size:0.9rem;"><strong>Budgeting for 1 April 2027?</strong> Grab the formula-driven wage budgeter, Simpler Recycling audit &amp; BIK checklist.</div>
+    <div class="btn-row" style="margin:0;">
+      <a class="btn btn-primary btn-sm" href="/toolkit/">Get April 2027 Employer Pack (£${config.tier1LaunchPriceGbp})</a>
+      <a class="btn btn-secondary btn-sm" href="/downloads/uk-employer-2027-deadlines.ics" download>Free 2027 Checklist + .ics</a>
+    </div>
+  </div>
 </div>`;
 
 // Homepage
 registerPage("/", layout({
   isHome: true,
-  title: `PayShift UK — April 2027 NLW £13.21 True Cost & Small Employer Compliance`,
-  description: "Calculate the true cost of UK staff from 1 April 2027 (NLW £13.21, 15% Employer NI, 3% pension & 12.07% holiday pay) plus Simpler Recycling & BIK payrolling.",
+  title: "April 2027 Minimum Wage £13.21 & Employer NI Calculator UK",
+  description: "Calculate true UK staff cost from 1 April 2027: NLW £13.21, 15% Employer NI, 3% pension & 12.07% holiday pay, plus Simpler Recycling & BIK rules.",
   canonicalPath: "/",
   ldBlocks: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "PayShift UK April 2027 Payroll Cost Calculator", url: `${siteUrl}/`, applicationCategory: "BusinessApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" } }],
   body: `<section class="hero"><div class="container">
@@ -218,17 +241,7 @@ registerPage("/", layout({
       ${roles.map((r) => `<a class="card" data-dir-card data-search="${esc(r.name + " " + r.sector)}" href="/roles/${r.slug}/" style="padding:16px;display:block;"><div class="mtd-pill" style="margin-bottom:6px;">${esc(r.sector)}</div><div style="font-weight:700;color:var(--navy);">${esc(r.name)}</div><div style="font-size:0.82rem;color:var(--ink-soft);">Band: ${esc(r.ageBand)} &bull; ${r.avgHours} hrs/wk</div></a>`).join("\n      ")}
     </div>
   </div></section>
-  <section class="section" style="padding-top:0;"><div class="container"><div class="card" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;">
-    <h2 style="color:#fff;margin-top:0;">Free April 2027 NLW £13.21 &amp; Simpler Recycling Employer Checklist</h2>
-    <p style="color:#cbd5e1;margin:0 0 14px;">Get the 31 Mar 2027 recycling, 1 Apr NLW £13.21 &amp; 6 Apr BIK payrolling action list free — zero spam.</p>
-    <form data-lead-form data-action="${esc(config.leadFormAction || "")}" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-      <input type="email" name="email" required placeholder="you@company.co.uk" aria-label="Email address" style="flex:1;min-width:220px;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid #475569;">
-      <input type="hidden" name="segment" value="UK Small Employer">
-      <input type="hidden" name="goal" value="Free April 2027 NLW £13.21 & Simpler Recycling Employer Checklist">
-      <button type="submit" class="btn btn-primary">Send Free Checklist</button>
-    </form>
-    <div data-lead-out aria-live="polite" style="display:none;margin-top:10px;font-size:0.9rem;"></div>
-  </div></div></section>
+  <section class="section" style="padding-top:0;"><div class="container">${renderLeadCard("Free April 2027 NLW £13.21 & Simpler Recycling Employer Checklist", "checklist")}</div></section>
   <section class="section" style="background:var(--surface-alt);"><div class="container"><h2>Recommended UK Payroll &amp; HR Software</h2>${renderAffiliates()}${renderAmazonProducts()}</div></section>`,
 }), { priority: "1.0", changefreq: "weekly" });
 
@@ -245,6 +258,7 @@ for (const r of roles) {
       <div class="card" style="margin-bottom:20px;"><strong>Sector Compliance Tip:</strong> ${esc(r.tip)}</div>
       ${calcCard({ ageBand: r.ageBand, hours: r.avgHours, count: 1, heading: `${r.name} Custom Cost Calculator` })}
       <div style="margin-top:24px;"><h2>Automate April 2027 Payroll &amp; Compliance</h2>${renderAffiliates()}</div>
+      ${renderLeadCard(`Free ${r.name} April 2027 Employer Checklist`)}
     </div></section>`,
   }), { priority: "0.8" });
 }
@@ -256,7 +270,7 @@ registerPage("/simpler-recycling-2027/", layout({
   canonicalPath: "/simpler-recycling-2027/",
   ldBlocks: [{ "@context": "https://schema.org", "@type": "Article", headline: "Simpler Recycling 31 March 2027 Micro-Firm Guide" }],
   body: `<section class="hero hero-compact"><div class="container"><div class="eyebrow">31 March 2027 Deadline (England)</div><h1>Simpler Recycling Guide for Businesses Under 10 FTE</h1><p class="lead">Your temporary exemption ends on 31 March 2027 — every cafe, salon, office, and shop must separate 4 waste streams prior to collection.</p></div></section>
-  <section class="section"><div class="container"><div class="card"><h2>The 4 Mandatory Waste Streams</h2><ul><li><strong>Food waste:</strong> Including tea bags, coffee grounds &amp; kitchen scraps (no minimum weight).</li><li><strong>Paper &amp; card:</strong> Separate from other dry recyclables unless collector agrees in writing.</li><li><strong>Dry mixed recyclables:</strong> Glass, metal &amp; plastics.</li><li><strong>General residual waste:</strong> Landfill/non-recyclable stream.</li></ul><a class="btn btn-primary" href="/toolkit/">Download Waste Audit &amp; Employer Pack (£${config.tier1LaunchPriceGbp})</a></div></div></section>`,
+  <section class="section"><div class="container"><div class="card"><h2>The 4 Mandatory Waste Streams</h2><ul><li><strong>Food waste:</strong> Including tea bags, coffee grounds &amp; kitchen scraps (no minimum weight).</li><li><strong>Paper &amp; card:</strong> Separate from other dry recyclables unless collector agrees in writing.</li><li><strong>Dry mixed recyclables:</strong> Glass, metal &amp; plastics.</li><li><strong>General residual waste:</strong> Landfill/non-recyclable stream.</li></ul><a class="btn btn-primary" href="/toolkit/">Download Waste Audit &amp; Employer Pack (£${config.tier1LaunchPriceGbp})</a></div>${renderLeadCard("Free 31 Mar 2027 Simpler Recycling (<10 FTE) Checklist")}</div></section>`,
 }), { priority: "0.95", changefreq: "weekly" });
 
 registerPage("/payrolling-benefits-2027/", layout({
@@ -265,7 +279,7 @@ registerPage("/payrolling-benefits-2027/", layout({
   canonicalPath: "/payrolling-benefits-2027/",
   ldBlocks: [{ "@context": "https://schema.org", "@type": "Article", headline: "Mandatory BIK Payrolling from 6 April 2027" }],
   body: `<section class="hero hero-compact"><div class="container"><div class="eyebrow">6 April 2027 HMRC Rule</div><h1>Mandatory Payrolling of Benefits in Kind (BIK)</h1><p class="lead">Company cars, private-use vans, fuel cards, and private medical insurance move into real-time PAYE payroll from 6 April 2027.</p></div></section>
-  <section class="section"><div class="container">${renderAffiliates()}</div></section>`,
+  <section class="section"><div class="container"><div class="card" style="margin-bottom:24px;"><h2>Ready for 6 April 2027 BIK Payrolling?</h2><p>Get our formula-driven BIK readiness checklist, NLW £13.21 budget workbook, and HMRC deadline calendar in one download.</p><div class="btn-row"><a class="btn btn-primary" href="/toolkit/">Get Compliance Pack (£${config.tier1LaunchPriceGbp})</a><a class="btn btn-secondary" href="/downloads/uk-employer-2027-deadlines.ics" download>Download Free .ics</a></div></div>${renderAffiliates()}${renderLeadCard("Free 6 April 2027 BIK Payrolling Readiness Checklist")}</div></section>`,
 }), { priority: "0.9" });
 
 registerPage("/hr-consultants/", layout({
