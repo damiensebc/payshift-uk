@@ -40,7 +40,7 @@ for (const file of files) {
 const xml = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
 const locs = (xml.match(/<loc>/g) || []).length;
 if (locs !== files.length) errors.push(`sitemap locs (${locs}) != html (${files.length})`);
-for (const req of ["robots.txt", "_headers", "downloads/uk-employer-2027-deadlines.ics", "assets/styles.css", "assets/app.js", "assets/payrollEngine.mjs"]) {
+for (const req of ["robots.txt", "llms.txt", "llms-full.txt", "_headers", "downloads/uk-employer-2027-deadlines.ics", "assets/styles.css", "assets/app.js", "assets/payrollEngine.mjs"]) {
   if (!fs.existsSync(path.join(DIST, req))) errors.push(`Missing dist/${req}`);
 }
 

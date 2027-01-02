@@ -2,6 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compareWageShift2026Vs2027, RATES_2027 } from "../src/lib/payrollEngine.mjs";
+import {
+  buildDatasetJsonLd,
+  buildGeoFiles,
+  isTrackedAffiliateUrl,
+  partnerLinkAttrs,
+  renderPartnerCaptureModal,
+  sortAffiliatesTrackedFirst,
+} from "./geoAffiliateHelper.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -115,13 +123,13 @@ ${items.map((p) => `<div class="card" style="display:flex;flex-direction:column;
 };
 
 const renderAffiliates = () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;">
-${config.affiliates.map((a) => `<div class="card" style="display:flex;flex-direction:column;">
+${sortAffiliatesTrackedFirst(config.affiliates).map((a) => `<div class="card" style="display:flex;flex-direction:column;">
   <div class="mtd-pill" style="align-self:flex-start;margin-bottom:8px;">${esc(a.badge)}</div>
   <h3 style="margin:0 0 6px;">${esc(a.name)}</h3>
   <p style="font-size:0.85rem;color:var(--ink-soft);margin:0 0 8px;">${esc(a.priceNote)}</p>
   <p style="font-size:0.92rem;margin:0 0 10px;">${esc(a.bestFor)}</p>
   <ul style="font-size:0.87rem;padding-left:18px;margin:0 0 14px;">${a.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
-  <a class="btn btn-secondary btn-sm" style="margin-top:auto;" href="${esc(a.url)}" target="_blank" rel="noopener sponsored">Compare ${esc(a.name)} &rarr;</a>
+  <a class="btn btn-secondary btn-sm" style="margin-top:auto;" href="${esc(a.url)}" target="_blank" rel="noopener sponsored"${partnerLinkAttrs(a)}>Compare ${esc(a.name)} &rarr;</a>
 </div>`).join("\n")}
 </div>`;
 
@@ -160,7 +168,13 @@ const layout = ({ title, description, canonicalPath, ldBlocks = [], body, isHome
   <meta name="google-site-verification" content="${esc(config.gscVerification)}">
   <link rel="stylesheet" href="/assets/styles.css">
   ${ldBlocks.map(jsonLd).join("\n  ")}${cfAnalytics}
-</head><body>${renderHeader()}<main>${body}</main>${renderFooter()}<script type="module" src="/assets/app.js"></script>${skimlinksScript}</body></html>`;
+</head><body>${renderHeader()}<main>${body}</main>${renderFooter()}${renderPartnerCaptureModal({
+  brand: config.brand,
+  leadFormAction: config.leadFormAction || "",
+  toolkitUrl: "/toolkit/",
+  toolkitLabel: `Employer Compliance Pack (£${config.tier1LaunchPriceGbp})`,
+  livePartner: config.affiliates.find((a) => isTrackedAffiliateUrl(a.url)) || null,
+})}<script type="module" src="/assets/app.js"></script>${skimlinksScript}</body></html>`;
 
 const renderLeadCard = (goal = "Free April 2027 NLW £13.21 & Simpler Recycling Employer Checklist", idAttr = "") => `<div class="card"${idAttr ? ` id="${esc(idAttr)}"` : ""} style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;margin-top:24px;">
     <h2 style="color:#fff;margin-top:0;">${esc(goal)}</h2>
@@ -225,7 +239,16 @@ registerPage("/", layout({
   title: "April 2027 Minimum Wage £13.21 & Employer NI Calculator UK",
   description: "Calculate true UK staff cost from 1 April 2027: NLW £13.21, 15% Employer NI, 3% pension & 12.07% holiday pay, plus Simpler Recycling & BIK rules.",
   canonicalPath: "/",
-  ldBlocks: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "PayShift UK April 2027 Payroll Cost Calculator", url: `${siteUrl}/`, applicationCategory: "BusinessApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" } }],
+  ldBlocks: [
+    buildDatasetJsonLd({
+      config,
+      siteUrl,
+      name: "UK April 2027 £13.21 NLW, 15% Employer NI & Role Cost Dataset",
+      description: "True employer cost benchmarks across UK hospitality, retail, care, and cleaning roles from 1 April 2027.",
+      keywords: ["UK NLW 2027", "£13.21 Minimum Wage", "15% Employer NI", "Simpler Recycling 2027", "BIK Payrolling"],
+    }),
+    { "@context": "https://schema.org", "@type": "WebApplication", name: "PayShift UK April 2027 Payroll Cost Calculator", url: `${siteUrl}/`, applicationCategory: "BusinessApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" } },
+  ],
   body: `<section class="hero"><div class="container">
     <div class="eyebrow">31 Mar 2027 Simpler Recycling &bull; 1 Apr 2027 NLW £13.21 &bull; 6 Apr 2027 BIK</div>
     <h1>UK Small Employer Spring 2027 True Cost Calculator</h1>
@@ -344,7 +367,39 @@ registerPage("/partners/", layout({
 
 // sitemap, robots, _headers, IndexNow
 writeOut("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.map((e) => `  <url><loc>${esc(e.loc)}</loc><lastmod>${e.lastmod}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`).join("\n")}\n</urlset>\n`);
-writeOut("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+const { llmsTxt, llmsFullTxt } = buildGeoFiles({
+  config,
+  siteUrl,
+  summary: "Free UK small employer true-cost calculator for the 1 April 2027 £13.21 National Living Wage, 15% Employer NI, 3% pension, 12.07% holiday accrual, Simpler Recycling (<10 FTE), and mandatory BIK payrolling.",
+  facts: [
+    `National Living Wage (21+) from 1 April 2027: £${RATES_2027.nlw21Plus}/hr.`,
+    "Employer NI rate: 15% above £5,000 Secondary Threshold.",
+    "Simpler Recycling expands to micro-employers (<10 FTE) on 31 March 2027.",
+    "Mandatory payrolling of Benefits in Kind (BIK) starts 6 April 2027.",
+  ],
+  tablesMd: [
+    "## Role True Cost Comparison (2026 vs 2027, 1 FTE, 37.5 hrs/wk)",
+    "| Role | 2026 True Cost | 2027 True Cost | Annual Increase |",
+    "| :--- | :--- | :--- | :--- |",
+    ...roles.slice(0, 12).map((r) => {
+      const c = compareWageShift2026Vs2027({ headcount: 1, hoursPerWeek: r.hoursPerWeek || 37.5, currentHourlyOverride: r.currentRate || null });
+      return `| ${r.name} | ${fmt(c.teamTotal2026)} | ${fmt(c.teamTotal2027)} | ${fmt(c.annualIncrease)} |`;
+    }),
+  ].join("\n"),
+  sections: [
+    {
+      heading: "Spring 2027 Hubs",
+      items: [
+        { label: "NLW £13.21 True Cost Calculator", url: `${siteUrl}/`, desc: "Model wages, NI, pension & holiday pay." },
+        { label: "Simpler Recycling (<10 FTE)", url: `${siteUrl}/simpler-recycling-2027/`, desc: "31 March 2027 micro-employer compliance checklist." },
+        { label: "Mandatory BIK Payrolling", url: `${siteUrl}/payrolling-benefits-2027/`, desc: "6 April 2027 employer readiness guide." },
+      ],
+    },
+  ],
+});
+writeOut("llms.txt", llmsTxt);
+writeOut("llms-full.txt", llmsFullTxt);
+writeOut("robots.txt", `User-agent: *\nAllow: /\nAllow: /llms.txt\nAllow: /llms-full.txt\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 writeOut("_headers", `/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/assets/*\n  Cache-Control: public, max-age=604800\n\n/embed/widget/*\n  ! X-Frame-Options\n  Content-Security-Policy: frame-ancestors *\n`);
 writeOut(`${config.indexNowKey}.txt`, `${config.indexNowKey}\n`);
 
